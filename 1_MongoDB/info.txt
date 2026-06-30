@@ -1,0 +1,124 @@
+Ye line 2 concepts use karti hai:
+
+require()
+Object Destructuring ({ MongoClient })
+1. require() kya hai?
+
+require() Node.js ka function hai jo kisi package/file ko import karta hai.
+
+Example:
+
+const express = require('express');
+
+Iska matlab:
+
+"Node.js, mujhe express package laa kar do."
+
+Jab code run hota hai, Node.js node_modules folder me express package dhundta hai aur uska exported data return karta hai.
+
+2. mongodb kya export karta hai?
+
+Agar tum likho:
+
+const mongodb = require('mongodb');
+
+To mongodb ek object ban jayega:
+
+{
+  MongoClient: ...,
+  ObjectId: ...,
+  Db: ...,
+  Collection: ...
+}
+
+Matlab package ke andar bahut saari cheezein export hui hain.
+
+3. { MongoClient } kya kar raha hai?
+
+Ye object destructuring hai.
+
+Without destructuring:
+
+const mongodb = require('mongodb');
+
+const MongoClient = mongodb.MongoClient;
+
+Same thing short form me:
+
+const { MongoClient } = require('mongodb');
+Visual Example
+
+Maan lo:
+
+const person = {
+  name: "Arjun",
+  age: 20
+};
+
+Tum sirf name nikal sakte ho:
+
+const { name } = person;
+
+console.log(name); // Arjun
+
+Bilkul waise hi:
+
+const { MongoClient } = require('mongodb');
+
+Matlab:
+
+const MongoClient = require('mongodb').MongoClient;
+MongoClient ka use kya hai?
+
+MongoDB server se connection banane ke liye.
+
+Example:
+
+const { MongoClient } = require('mongodb');
+
+const client = new MongoClient(
+  'mongodb://localhost:27017'
+);
+
+Yaha:
+
+MongoClient ek class hai
+new MongoClient() ek client object create karta hai
+Is client ki help se database connect karte hain
+
+Example:
+
+async function connectDB() {
+  await client.connect();
+
+  console.log("Connected");
+}
+
+connectDB();
+Flow
+mongodb package
+      ↓
+require('mongodb')
+      ↓
+Returns object
+{
+  MongoClient,
+  ObjectId,
+  ...
+}
+      ↓
+Destructuring
+      ↓
+const { MongoClient } = ...
+      ↓
+MongoClient class mil gayi
+      ↓
+new MongoClient(...)
+      ↓
+MongoDB se connection
+
+Agar tum abhi Node.js aur backend seekh rahe ho, to require() ko "import" samajh lo. Modern JavaScript me iska equivalent hota hai:
+
+import { MongoClient } from 'mongodb';
+
+Dono ka purpose same hai — package se functionality laana.
